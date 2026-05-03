@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Alliedcore Consultancy Ltd provides accounting, tax, compliance, bookkeeping, payroll, VAT and cloud accounting support for businesses and individuals in the UK." />
+  <title>Alliedcore Consultancy Ltd | Accounting, Tax & Compliance Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Logo-extracted palette */
+      --navy: #1a2d4f;
+      --navy-deep: #0f1e35;
+      --navy-mid: #1e3557;
+      --teal: #2a7d7b;
+      --teal-light: #3a9e9b;
+      --teal-bright: #4dbdba;
+      --green: #5aaa5a;
+      --green-light: #72c472;
+      --green-bright: #8fd48f;
+      --slate: #3a5a82;
+      --slate-light: #4d7aaa;
+
+      /* Whites & neutrals */
+      --white: #ffffff;
+      --off-white: #f8fafb;
+      --soft-grey: #f0f4f8;
+      --mist: #e8eef5;
+      --line: rgba(26, 45, 79, 0.1);
+      --line-teal: rgba(42, 125, 123, 0.25);
+
+      /* Gradients */
+      --grad-logo: linear-gradient(135deg, var(--green) 0%, var(--teal) 50%, var(--navy) 100%);
+      --grad-teal: linear-gradient(135deg, var(--teal) 0%, var(--teal-bright) 100%);
+      --grad-hero: linear-gradient(160deg, #f8fafb 0%, #eaf4f4 50%, #e8eef5 100%);
+
+      /* Text */
+      --ink: #0f1e35;
+      --ink-mid: #2a3d55;
+      --ink-soft: #5a7290;
+      --ink-muted: #8aa0b8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ───────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--soft-grey);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal);
+      border-radius: 3px;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0.6rem 2rem;
+      /* FIX: slim navbar */
+      transition: all 0.4s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(213, 222, 230, 0.96);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 40px rgba(26, 45, 79, 0.08);
+
+      padding: 0.4rem 2rem;
+    }
+
+    /* BRAND SECTION */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      /* FIX: reduce gap */
+      text-decoration: none;
+    }
+
+    /* LOGO */
+    .brand-logo {
+      width: 150px;
+      height: auto;
+    }
+
+    /* TEXT */
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .brand-name span {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-top: -2px;
+      padding-left: 10px;
+    }
+
+    /* NAV LINKS */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    /* efti:aei jaita ta nav er service point ta*/
+    .nav-links a {
+      font-size: 1 rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgb(6, 62, 43);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* efti:get in touch BUTTON */
+    .nav-cta {
+      background: #2a7d7b !important;
+      color: white !important;
+      padding: 0.5rem 1.4rem !important;
+      border-radius: 20px !important;
+      letter-spacing: 0.1em !important;
+      font-weight: 500 !important;
+      transition: background 0.2s, transform 0.2s !important;
+      box-shadow: 0 2px 12px rgba(42, 125, 123, 0.25) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: #236866 !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* MENU BUTTON */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--navy);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: rgb(255, 255, 246);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 3.5rem;
+      gap: 5rem;
+    }
+
+    /* geometric mesh background */
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-mesh svg {
+      position: absolute;
+      right: -5%;
+      top: -10%;
+      width: 65%;
+      height: 120%;
+      opacity: 0.06;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .hero-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(90, 170, 90, 0.12) 0%, transparent 70%);
+      top: -100px;
+      right: 10%;
+    }
+
+    .hero-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(90, 170, 90, 0.12) 0%, transparent 70%);
+      bottom: -100px;
+      right: 30%;
+    }
+
+    .hero-orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(26, 45, 79, 0.07) 0%, transparent 70%);
+      top: 30%;
+      left: -50px;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 1;
+      padding-top: 8rem;
+      padding-bottom: 6rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.8rem;
+      padding: 0.5rem 1rem 0.5rem 0;
+      border-left: 3px solid var(--teal);
+      padding-left: 0.9rem;
+    }
+
+    .hero-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 4.2vw, 4rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 1.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-left h1 em {
+      font-style: italic;
+      color: #357a79;
+    }
+
+    .hero-subtext {
+      font-size: 1.3rem;
+      color: rgb(1, 15, 24);
+
+      max-width: 500px;
+      margin-bottom: 2.8rem;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /*book a con filed section ta */
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #2a7d7c;
+      color: rgb(250, 250, 250);
+      padding: 0.95rem 2.2rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-block;
+      border-radius: 7px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(42, 125, 123, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #236866;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(42, 125, 123, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: #314c76;
+      color: white;
+      padding: 0.95rem 2.2rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-block;
+      border: 1.5px solid var(--line-teal);
+      border-radius: 7px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #273c5e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(42, 125, 123, 0.4);
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      padding-top: 8rem;
+      padding-bottom: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .hero-panel {
+      background: #1a2d4f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 30px;
+      padding: 2rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      box-shadow: 0 4px 20px rgba(10, 18, 35, 0.25);
+    }
+
+    .hero-panel:hover {
+      border-color: #2a7d7b;
+      box-shadow: 0 8px 32px rgba(10, 18, 35, 0.35);
+      transform: translateX(4px);
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: #2a7d7b;
+      transition: background 0.3s;
+    }
+
+    .hero-panel:hover::before {
+      background: #3a9e9b;
+    }
+
+    .hero-panel h3 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.01em;
+
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .service-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      border-radius: 10px;
+    }
+
+    .hero-panel:hover .service-tag {
+      background: rgba(42, 125, 123, 0.2);
+      border-color: #2a7d7b;
+      color: #ffffff;
+    }
+
+    /* trust bar */
+    .trust-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .trust-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #26706f;
+      line-height: 1;
+    }
+
+    .trust-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgb(16, 17, 63);
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--line);
+    }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgb(6, 15, 63);
+      z-index: 1;
+    }
+
+    .scroll-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.7)
+      }
+    }
+
+    /* ── SECTION BASE ─────────────────────────── */
+    section {
+      padding: 7rem 3.5rem;
+      position: relative;
+    }
+
+    .alt-bg {
+      background: var(--off-white);
+    }
+
+    .dark-section {
+      background: var(--navy-deep);
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+      gap: 2rem;
+    }
+
+    .section-top h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--navy);
+      max-width: 560px;
+    }
+
+    .section-top p {
+      font-size: 1.3rem;
+      color: var(--ink-soft);
+      max-width: 300px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #2a7d7b;
+      border-radius: 1px;
+    }
+
+    /* ── WHO WE HELP ──────────────────────────── */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .client-cell {
+      padding: 2.5rem 2.2rem;
+      border: 1px solid #e2eaf2;
+      margin: -1px -1px 0 0;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      background: #1a2d4f;
+      border-radius: 20px;
+    }
+
+    .client-cell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #2a7d7b;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s;
+    }
+
+    .client-cell:hover {
+      background: #1e3560;
+      box-shadow: 0 8px 32px rgba(10, 18, 35, 0.3);
+      z-index: 1;
+      transform: translateY(-2px);
+    }
+
+    .client-cell:hover::before {
+      transform: scaleX(1);
+    }
+
+    .client-abbr {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      font-style: solid;
+      color: #11d9f8;
+      opacity: 0.7;
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .client-cell:hover .client-abbr {
+      opacity: 1;
+      color: #3a9e9b;
+    }
+
+    .client-cell h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.50rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .client-cell p {
+      font-size: 1.1rem;
+      color: #b2d5ec;
+      line-height: 1.75;
+    }
+
+    /* ── SERVICES ─────────────────────────────── */
+    .services-grid {
+      display: grid;
+      
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      
+      
+    }
+
+    .service-block {
+      background:#FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2.8rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s;
+      border-radius: 50px;
+      border-color: var(--teal-light)
+      
+    }
+
+    .service-block:hover {
+      background-color: #ffffff;
+      border-color: var(--teal-light);
+      box-shadow: 0 12px 50px rgba(42, 125, 123, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .service-icon-num {
+      width: 3rem;
+      height: 3rem;
+      background: #2a7d7b;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.6rem;
+      
+    }
+
+    .service-block h3 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: #0478ae;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+      
+    }
+
+    .service-block ul {
+      list-style: none;
+    }
+
+    .service-block ul li {
+      font-size: 1.12rem;
+      color: #64748B;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(26, 45, 79, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: color 0.2s;
+      
+    }
+
+    .service-block:hover ul li {
+      color: var(--ink-mid);
+    }
+
+    .service-block ul li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--grad-logo);
+      flex-shrink: 0;
+    }
+
+    .service-block ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── PACKAGES ─────────────────────────────── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .package {
+      background:#1a2d4f;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .package:hover {
+      border-color: rgba(50, 138, 138, 0.774);
+      box-shadow: 0 12px 50px rgba(26, 45, 79, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .package-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: var(--grad-logo);
+      opacity: 0.06;
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      transition: opacity 0.3s;
+    }
+
+    .package:hover .package-corner {
+      opacity: 0.12;
+    }
+
+    .package-tag {
+      display: inline-block;
+      background: rgba(254, 254, 254, 0.849);
+      color: var(--teal);
+      font-size: .83rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 5px;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(42, 125, 123, 0.2);
+    }
+
+    .package h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: rgb(69, 206, 248);
+      margin-bottom: 0.7rem;
+    }
+
+    .package>p {
+      font-size: 1rem;
+      color: rgb(255, 255, 255);
+      margin-bottom: 1.8rem;
+      line-height: 1.8;
+    }
+
+    .package ul {
+      list-style: none;
+    }
+
+    .package ul li {
+      font-size: 1.15rem;
+      color: rgba(255, 253, 253, 0.664);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(16, 16, 16, 0.151);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .package ul li::before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(50, 68, 133, 0.523);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%232a7d7b' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+    }
+
+    .package ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── COMPANIES HOUSE ──────────────────────── */
+    .ch-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      border: 0px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .ch-step {
+      padding: 2.5rem 1.8rem;
+      border-right: 1px solid var(--line);
+      position: relative;
+      transition: background 0.3s;
+      background: #ededed38;
+      border-radius: 50px;
+      border-color: #6a8bbe;
+      
+    }
+
+    .ch-step:last-child {
+      border-right: none;
+    }
+
+    .ch-step:hover {
+      background: rgba(42, 125, 123, 0.04);
+    }
+
+    .ch-step-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2.5rem;
+      font-weight: 530;
+      font-style: solid;
+      color: #0d3a3a;
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: opacity 0.3s;
+    }
+
+    .ch-step:hover .ch-step-num {
+      opacity: 0.9;
+    }
+
+    .ch-step h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .ch-step p {
+      font-size: 1rem;
+      color: var(--navy-deep);
+      line-height: 1.7;
+    }
+
+    /* ── CLOUD SECTION ────────────────────────── */
+    .cloud-section {
+      background: var(--navy-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cloud-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(42, 125, 123, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(90, 170, 90, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cloud-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cloud-left .section-label {
+      color: var(--teal-bright);
+      
+    }
+
+    .cloud-left .section-label::before {
+    
+      background: var(--teal-bright);
+    }
+
+    .cloud-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 500;
+      color: white;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .cloud-left p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.85;
+    }
+
+    .cloud-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cloud-feat {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.6rem 1.8rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      transition: background 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .cloud-feat::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--grad-logo);
+      flex-shrink: 0;
+    }
+
+    .cloud-feat:hover {
+      background: rgba(42, 125, 123, 0.12);
+      color: white;
+    }
+
+    /* ── HOW WE WORK ──────────────────────────── */
+    .process-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-connector {
+      position: absolute;
+      top: 2.4rem;
+      left: calc(12.5% + 2rem);
+      right: calc(12.5% + 2rem);
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), var(--green), transparent);
+      opacity: 0.25;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .process-num {
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: 50%;
+      background: white;
+      border: 1.5px solid var(--line-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family:'Times New Roman', Times, serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      font-style: solid;
+      background: var(--grad-logo);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: var(--teal);
+      margin: 0 auto 1.8rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(42, 125, 123, 0.12);
+      position: relative;
+    }
+
+    .process-num::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 50%;
+      background: var(--grad-logo);
+      z-index: -1;
+      opacity: 0.2;
+    }
+
+    .process-step:hover .process-num {
+      box-shadow: 0 8px 30px rgba(42, 125, 123, 0.25);
+    }
+
+    .process-num-inner {
+      color: #232929;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: solid;
+    }
+
+    .process-step h3 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .process-step p {
+      font-size: 0.84rem;
+      color: rgba(0, 0, 0, 0.774);
+      line-height: 1.8;
+    }
+
+    /* ── WHY US ───────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      padding: 2.4rem;
+      background: #1a2d4f;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .why-card:hover {
+      border-color: rgba(209, 226, 226, 0.925);
+      box-shadow: 0 10px 40px rgba(26, 45, 79, 0.07);
+      transform: translateY(-3px);
+    }
+
+    .why-icon {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 3px;
+      background: rgb(243, 245, 243);
+      opacity: 0.12;
+      margin-bottom: 1.4rem;
+      position: relative;
+      transition: opacity 0.3s;
+    }
+
+    .why-icon-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      opacity: 1;
+    }
+
+    .why-card:hover .why-icon {
+      opacity: 0.22;
+    }
+
+    .why-card h3 {
+      font-family:'Times New Roman', Times, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: rgb(53, 177, 218);
+      margin-bottom: 0.6rem;
+    }
+
+    .why-card p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.856);
+      line-height: 1.8;
+    }
+
+    /* ── CONTACT ──────────────────────────────── */
+    .contact-section {
+      background: var(--soft-grey);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad-logo);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-left h2 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .contact-left p {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1.6rem 2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--grad-logo);
+      transform: scaleY(0);
+      transition: transform 0.3s;
+      transform-origin: bottom;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(42, 125, 123, 0.3);
+      box-shadow: 0 8px 30px rgba(26, 45, 79, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .contact-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .contact-item-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .contact-item-value {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 540;
+    }
+
+    /* ── FOOTER ───────────────────────────────── */
+    footer {
+      background: var(--navy-deep);
+      padding: 2.5rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: #3a9e9b;
+    }
+
+    /* ── DIVIDER ──────────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal-light), transparent);
+      opacity: 0.3;
+      border: none;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .reveal-delay-5 {
+      transition-delay: 0.5s;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 1024px) {
+
+      .hero,
+      .cloud-inner,
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .hero {
+        padding-top: 6rem;
+      }
+
+      .hero-right {
+        padding-top: 0;
+      }
+
+      .client-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ch-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .process-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-connector {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      .nav {
+        padding: 1.2rem 1.5rem;
+      }
+
+      .nav.scrolled {
+        padding: 0.9rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 1.8rem;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.98);
+        align-items: center;
+        justify-content: center;
+        z-index: 99;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: var(--navy);
+        font-size: 1rem;
+      }
+
+      .menu-toggle {
+        display: block;
+        z-index: 100;
+        position: relative;
+      }
+
+      .hero {
+        padding: 6rem 1.5rem 4rem;
+      }
+
+      .services-grid,
+      .packages-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .client-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ch-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-track {
+        grid-template-columns: 1fr;
+      }
+
+      .section-top {
+        flex-direction: column;
+      }
+
+      .section-top p {
+        text-align: left;
+        max-width: 100%;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .trust-bar {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <a href="#home" class="brand">
+      <img src="logo.png" alt="Alliedcore logo" class="brand-logo" />
+      <div class="brand-name">
+        Alliedcore
+        <span>Consultancy Ltd </span>
+      </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#cloud">Cloud</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-mesh">
+      <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1a2d4f" stroke-width="0.5" />
+          </pattern>
+        </defs>
+        <rect width="800" height="800" fill="url(#grid)" />
+      </svg>
+    </div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="hero-left">
+      <p class="eyebrow">Accounting · Tax · Compliance</p>
+      <h1>Tailor-made financial services for <b>growing businesses </b> and individuals.</h1>
+      <p class="hero-subtext">
+        Practical, clear and responsive support for sole traders, limited companies,
+        landlords, contractors, SMEs and individual taxpayers across the UK.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Consultation</a>
+        <a href="#services" class="btn-secondary">Explore Services</a>
+      </div>
+      <div class="trust-bar">
+        <div class="trust-item">
+          <span class="trust-num"><b>UK</b></span>
+          <span class="trust-label"><b>Based</b></span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num"><b>100%</b></span>
+          <span class="trust-label"><b>Compliance</b></span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num"><b>HMRC</b></span>
+          <span class="trust-label"><b>Registered</b></span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num"><b>Fast</b></span>
+          <span class="trust-label"><b>Response</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-panel">
+        <h3>Compliance & Filings</h3>
+        <div class="service-tags">
+          <span class="service-tag"><b>Annual Accounts</b></span>
+          <span class="service-tag"><b>Self Assessment</b></span>
+          <span class="service-tag"><b>Corporation Tax</b></span>
+          <span class="service-tag"><b>Confirmation Statements</b></span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Finance Operations</h3>
+        <div class="service-tags">
+          <span class="service-tag"><b>Bookkeeping</b></span>
+          <span class="service-tag"><b>Payroll & Pension</b></span>
+          <span class="service-tag"><b>VAT Returns</b></span>
+          <span class="service-tag"><b>Bank Reconciliation</b></span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Advisory & Planning</h3>
+        <div class="service-tags">
+          <span class="service-tag"><b>Tax Optimisation</b></span>
+          <span class="service-tag"><b>Dividend Planning</b></span>
+          <span class="service-tag"><b>Dividend Planning</b></span>
+          <span class="service-tag"><b>Dividend Planning</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-dot"></div>
+      <b>Scroll to explore</b>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- WHO WE HELP -->
+  <section id="who-we-help" style="background: var(--off-white)">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label"><b>Who we help</b></p>
+        <h2>Flexible support for every stage of business.</h2>
+      </div>
+      <p><b>From self-employed professionals to growing SMEs — we tailor our approach to your structure and goals.</b></p>
+    </div>
+    <div class="client-grid reveal">
+      <div class="client-cell">
+        <div class="client-abbr">ST</div>
+        <h3>Sole Traders</h3>
+        <p>Bookkeeping, self assessment and practical tax support for self-employed professionals.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">LTD</div>
+        <h3>Limited Companies</h3>
+        <p>Year-end accounts, corporation tax, payroll, VAT and Companies House compliance.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">LL</div>
+        <h3>Landlords</h3>
+        <p>Property income reporting, allowable expenses and rental portfolio tax planning.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">CON</div>
+        <h3>Contractors</h3>
+        <p>Efficient accounting support for directors, freelancers and consultants.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">SME</div>
+        <h3>Growing SMEs</h3>
+        <p>Management accounts, cashflow visibility and finance process support as you scale.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">IND</div>
+        <h3>Individuals</h3>
+        <p>Personal tax returns, capital gains support and help with HMRC queries.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- SERVICES -->
+  <section class="alt-bg" id="services" style="background-color: #F8FAFC;">
+    <div class="section-top reveal" >
+      <div>
+        <p class="section-label">Our services</p>
+        <h2>A balanced mix of compliance, reporting and advisory.</h2>
+      </div>
+      <p>Every engagement is scoped to what you actually need — no unnecessary add-ons.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-block">
+        <div class="service-icon-num">01</div>
+        <h3>Compliance & Filings</h3>
+        <ul>
+          <b>
+          <li>Annual accounts</li>
+          <li>Self assessment tax returns</li>
+          <li>Corporation tax returns</li>
+          <li>Confirmation statements</li>
+          <li>Statutory filings</b></li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="service-icon-num">02</div>
+        <h3>Finance Operations</h3>
+        <ul>
+          <li><b>Bookkeeping</li>
+          <li>Bank reconciliations</li>
+          <li>Payroll and pension submissions</li>
+          <li>VAT registration and returns</li>
+          <li>Cloud accounting software support</b></li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="service-icon-num">03</div>
+        <h3>Advisory & Planning</h3>
+        <ul>
+          <li><b>Cashflow and budgeting support</li>
+          <li>Director salary and dividend planning</li>
+          <li>Tax optimisation support</li>
+          <li>HMRC correspondence support</li>
+          <li>Practical business guidance</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Popular packages</p>
+        <h2>Fixed-fee packages, tailored around your needs.</h2>
+      </div>
+      <p>Transparent pricing with a clear scope — so you always know what you're getting.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package reveal reveal-delay-1">
+        <div class="package-corner"></div>
+        <div class="package-tag">Sole Trader</div>
+        <h3>Sole Trader Package</h3>
+        <p>For self-employed professionals who want clean records and an accurate tax return.</p>
+        <ul>
+          <li>Bookkeeping review</li>
+          <li>Year-end profit summary</li>
+          <li>Self assessment filing</li>
+          <li>HMRC filing reminders</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-2">
+        <div class="package-corner"></div>
+        <div class="package-tag">Limited Company</div>
+        <h3>Limited Company Package</h3>
+        <p>A full compliance package for directors who want reliable year-round support.</p>
+        <ul>
+          <li>Annual accounts</li>
+          <li>Corporation tax return</li>
+          <li>Companies House filings</li>
+          <li>Director payroll support</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-3">
+        <div class="package-corner"></div>
+        <div class="package-tag">Landlord</div>
+        <h3>Landlord Package</h3>
+        <p>Property-focused support to help landlords report rental income accurately.</p>
+        <ul>
+          <li>Rental income schedules</li>
+          <li>Allowable expense review</li>
+          <li>Self assessment support</li>
+          <li>Capital gains overview</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-4">
+        <div class="package-corner"></div>
+        <div class="package-tag">CIS Contractor</div>
+        <h3>CIS Contractor Package</h3>
+        <p>CIS contractor-focused accounting that handles admin while you focus on projects.</p>
+        <ul>
+          <li>Monthly bookkeeping</li>
+          <li>VAT and payroll support</li>
+          <li>Year-end accounts</li>
+          <li>Monthly CIS payslips and submissions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- COMPANIES HOUSE -->
+  <section class="alt-bg" id="company-house">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Company administration</p>
+        <h2>Practical support for company administration needs.</h2>
+      </div>
+      <p>From incorporation through to structural changes — we handle the paperwork.</p>
+    </div>
+    <div class="ch-steps reveal">
+      <div class="ch-step">
+        <div class="ch-step-num">01</div>
+        <h4>Ltd Company Setup</h4>
+        <p>Company incorporation support with the key details needed for registration.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">02</div>
+        <h4>PAYE Registration</h4>
+        <p>Employer registration support to help set up payroll with HMRC.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">03</div>
+        <h4>VAT Registration</h4>
+        <p>VAT registration assistance for new businesses and growing companies.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">04</div>
+        <h4>Share Transfer</h4>
+        <p>Guidance with share transfer paperwork and company record updates.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">05</div>
+        <h4>Directorship Change</h4>
+        <p>Support with director appointment or resignation updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- CLOUD -->
+  <section class="cloud-section" id="cloud">
+    <div class="cloud-bg"></div>
+    <div class="cloud-inner">
+      <div class="cloud-left reveal">
+        <p class="section-label">Cloud accounting</p>
+        <h2>Work smarter with cloud-based accounting support.</h2>
+        <p>
+          View live books, dashboards and reports anytime, anywhere. We support cloud
+          accounting workflows using tools such as Xero and QuickBooks to reduce admin
+          and improve financial visibility across your business.
+        </p>
+      </div>
+      <div class="cloud-features reveal reveal-delay-2">
+        <div class="cloud-feat">Real-time access</div>
+        <div class="cloud-feat">Automation</div>
+        <div class="cloud-feat">Collaboration</div>
+        <div class="cloud-feat">Integration</div>
+        <div class="cloud-feat">Reporting</div>
+        <div class="cloud-feat">Security</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- HOW WE WORK -->
+  <section id="how-we-work">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">How we work</p>
+        <h2>A clear service journey from onboarding to ongoing support.</h2>
+      </div>
+      <p>A structured approach that gives you clarity at every step.</p>
+    </div>
+    <div class="process-track reveal">
+      <div class="process-connector"></div>
+      <div class="process-step">
+        <div class="process-num"><span class="process-num-inner">01</span></div>
+        <h3>Discover</h3>
+        <p>We understand your structure, current records and the support you need.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num"><span class="process-num-inner">02</span></div>
+        <h3>Onboard</h3>
+        <p>We collect information, set up access and agree your package scope.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num"><span class="process-num-inner">03</span></div>
+        <h3>Deliver</h3>
+        <p>We manage records, deadlines, returns and filings with a clear workflow.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num"><span class="process-num-inner">04</span></div>
+        <h3>Review</h3>
+        <p>We provide recommendations, reminders and planning options proactively.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- WHY US -->
+  <section class="alt-bg" id="why-us">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Why Alliedcore</p>
+        <h2>Clear advice, responsive service and reliable compliance.</h2>
+      </div>
+      <p>A service style built around trust, continuity and long-term value.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">
+          <div class="why-icon-inner">◈</div>
+        </div>
+        <h3>Clarity</h3>
+        <p>Plain advice and practical explanations clients can actually use — no jargon.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">
+          <div class="why-icon-inner">◎</div>
+        </div>
+        <h3>Responsiveness</h3>
+        <p>Fast answers, deadline reminders and proactive support when you need it.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">
+          <div class="why-icon-inner">⟐</div>
+        </div>
+        <h3>Flexibility</h3>
+        <p>Year-end only, monthly compliance or full ongoing advisory — your choice.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">
+          <div class="why-icon-inner">◇</div>
+        </div>
+        <h3>Technology</h3>
+        <p>Cloud accounting workflows that reduce admin and improve visibility.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">
+          <div class="why-icon-inner">◉</div>
+        </div>
+        <h3>Confidence</h3>
+        <p>Reliable filings and organised records to help clients stay compliant.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">
+          <div class="why-icon-inner">⬡</div>
+        </div>
+        <h3>Relationships</h3>
+        <p>A service style built around trust, continuity and long-term value.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <p class="section-label">Contact us</p>
+        <h2>Ready to discuss your accounting or tax support?</h2>
+        <p>
+          Speak with Alliedcore Consultancy Ltd and explore the right package for your needs.
+          We respond promptly and are happy to advise without obligation.
+        </p>
+      </div>
+      <div class="contact-right reveal reveal-delay-2">
+        <a href="mailto:contact@alliedcore.co.uk" class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">contact@alliedcore.co.uk</span>
+        </a>
+        <a href="tel:+447417470399" class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-value">07417 470399</span>
+        </a>
+        <a href="tel:+447466494546" class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-value">07466 494546</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Alliedcore Consultancy Ltd</span>
+    <p>© <span id="year"></span> Alliedcore Consultancy Ltd. All rights reserved.</p>
+    <p>Accounting, tax and compliance services for UK businesses and individuals.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      toggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.textContent = '☰';
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
